@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Product Filter</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    padding: 20px;
+  }
+  .filter-container {
+    margin-bottom: 20px;
+  }
+  .product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+  }
+  .product {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  .price {
+    color: green;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div class="filter-container">
+  <label for="sort">Sort by:</label>
+  <select id="sort">
+    <option value="default">Default</option>
+    <option value="low-high">Price: Low to High</option>
+    <option value="high-low">Price: High to Low</option>
+  </select>
+</div>
+
+<div class="product-list" id="productList">
+  <div class="product" data-price="120">
+    <h3>Product A</h3>
+    <p class="price">$120</p>
+  </div>
+  <div class="product" data-price="80">
+    <h3>Product B</h3>
+    <p class="price">$80</p>
+  </div>
+  <div class="product" data-price="200">
+    <h3>Product C</h3>
+    <p class="price">$200</p>
+  </div>
+  <div class="product" data-price="150">
+    <h3>Product D</h3>
+    <p class="price">$150</p>
+  </div>
+</div>
+
+<script>
+  const sortDropdown = document.getElementById('sort');
+  const productList = document.getElementById('productList');
+
+  sortDropdown.addEventListener('change', () => {
+    const products = Array.from(productList.querySelectorAll('.product'));
+    const sortValue = sortDropdown.value;
+
+    let sortedProducts;
+    if (sortValue === 'low-high') {
+      sortedProducts = products.sort((a, b) => a.dataset.price - b.dataset.price);
+    } else if (sortValue === 'high-low') {
+      sortedProducts = products.sort((a, b) => b.dataset.price - a.dataset.price);
+    } else {
+      sortedProducts = products; // default order
+    }
+
+    productList.innerHTML = '';
+    sortedProducts.forEach(product => productList.appendChild(product));
+  });
+</script>
+
+</body>
+</html>
